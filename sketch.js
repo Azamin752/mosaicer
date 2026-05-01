@@ -12,6 +12,7 @@ let dot_height;
 
 let sourceImg = null;
 let tileImg = null;
+let tileImgInverted = null; // 中心系方向のときに使う反転版
 
 // =====================
 // UI
@@ -72,7 +73,6 @@ function draw() {
   for (let y = 0; y < dot_num_y; y++) {
     for (let x = 0; x < dot_num_x; x++) {
       plot(
-        tileImg,
         x * dot_width + dot_width / 2,
         y * dot_height + dot_height / 2,
         dot_width,
@@ -469,10 +469,22 @@ function updateTileImage() {
   let color2 = color2Picker.value();
   let boundary = boundarySlider.value() / 100;
 
+  // 通常版
   tileImg = createToneTile(255, mode, direction, color1, color2, boundary);
+
+  // 中心系方向なら、色1と色2を入れ替えた反転版も作る
+  if (isRadialDirection(direction)) {
+    tileImgInverted = createToneTile(255, mode, direction, color2, color1, boundary);
+  } else {
+    tileImgInverted = null;
+  }
 
   boundaryValueText.html(boundarySlider.value() + "%");
   setStatus("模様を更新しました。");
+}
+
+function isRadialDirection(direction) {
+  return direction === "中心→外" || direction === "外→中心";
 }
 
 function createToneTile(size, mode, direction, color1Hex, color2Hex, boundary = 0.5) {
@@ -577,7 +589,23 @@ function getDirectionValue(x, y, size, direction) {
 // =====================
 // 描画本体
 // =====================
-function plot(img, x, y, size_x, size_y, n) {
+function plot(x, y, size_x, size_y, n) {
+  let direction = directionSelect.value();
+
+  // 中心系方向は「回転」ではなく「色反転タイルの使い分け」
+  if (isRadialDirection(direction)) {
+    let imgToDraw = n === 0 ? tileImgInverted : tileImg;
+
+    push();
+    translate(x, y);
+    imageMode(CENTER);
+    image(imgToDraw, 0, 0, size_x, size_y);
+    pop();
+
+    return;
+  }
+
+  // それ以外は従来通り、0/1を回転で表現
   if (n === 0) {
     angle = PI;
   } else {
@@ -588,6 +616,6 @@ function plot(img, x, y, size_x, size_y, n) {
   translate(x, y);
   rotate(angle);
   imageMode(CENTER);
-  image(img, 0, 0, size_x, size_y);
+  image(tileImg, 0, 0, size_x, size_y);
   pop();
 }
