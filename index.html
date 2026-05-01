@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>画像 dotmap 変換アプリ</title>
+
+  <script src="lib/p5.js"></script>
+  <script src="lib/p5.sound.min.js"></script>
+
+  <link rel="stylesheet" type="text/css" href="style.css">
+</head>
+
+<body>
+  <main id="app">
+    <header class="app-header">
+      <div>
+        <p class="app-kicker">p5.js dotmap tool</p>
+        <h1>画像 dotmap 変換アプリ</h1>
+        <p class="app-description">
+          画像を0/1のdotmapに変換し、円形タイルで再構成します。
+        </p>
+      </div>
+
+      <div class="app-badge">Preview</div>
+    </header>
+
+    <section class="workspace">
+      <section class="preview-card">
+        <div class="preview-header">
+          <div>
+            <h2>プレビュー</h2>
+            <p>生成結果がここに表示されます。</p>
+          </div>
+
+          <div id="grid-badge" class="grid-badge">50 × 50</div>
+        </div>
+
+        <div id="canvas-area" class="canvas-area"></div>
+
+        <p class="preview-note">
+          画像を選択して「dotmapを生成」を押すと、明暗に応じて0/1配列が作成されます。
+        </p>
+      </section>
+
+      <aside id="ui-area" class="control-panel"></aside>
+    </section>
+  </main>
+
+  <script src="sketch.js"></script>
+</body>
+</html>
